@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets / API tokens
+.env
+kaggle.json
+.hf_token
+*.pem
+
+# Jupyter & logs
+.ipynb_checkpoints/
+*.log
+
+# Data & caches (never commit large datasets or model weights)
+data/
+qa_avis_data*/
+hf_cache/
+tmp/
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.parquet
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Keep results manifests tracked, ignore raw temporary downloads if any
+results/tmp/

@@ -1,0 +1,134 @@
+# QA-AVIS Gate 0 Configuration (Kaggle GPU T4 x2)
+seed: 42
+
+backbone:
+  primary: "Qwen/Qwen2.5-VL-3B-Instruct"
+  extension: "Qwen/Qwen2.5-VL-7B-Instruct"
+  # Precision & attention are auto-selected in src/utils.py based on GPU capability:
+  # - T4 (sm_75): float16 + sdpa (no native BF16 tensor cores / no FlashAttention-2)
+  # - L4 / Ampere+ (sm_80+): bfloat16 + flash_attention_2 (fallback sdpa)
+  min_pixels: 200704      # 256 * 28 * 28
+  max_pixels: 1003520     # 1280 * 28 * 28 (safe VRAM ceiling on T4 for Qwen2.5-VL)
+
+paths:
+  data_dir: "/tmp/qa_avis_data"
+  hf_cache_dir: "/tmp/hf_cache"
+  results_dir: "results"
+
+# CoT Option A — single source of truth shared across ALL methods (Rule 2: Apples-to-Apples)
+prompt_strategy:
+  name: "option_a"
+  templates:
+    cot_full:
+      suffix: "Think step by step carefully, then conclude on the last line with: Final Answer: <answer>"
+      max_new_tokens: 512
+    cot_short:
+      suffix: "Briefly locate and examine the relevant visual details step by step, then conclude on the last line with: Final Answer: <answer>"
+      max_new_tokens: 256
+    direct_concise:
+      suffix: "Answer directly with the shortest exact answer (e.g., Yes/No or a single word/phrase)."
+      max_new_tokens: 32
+  dataset_mode:
+    mathvista: "cot_full"
+    vstar_bench: "cot_short"
+    hrbench_4k: "cot_short"
+    pope: "direct_concise"
+    gqa: "direct_concise"
+    # Calibration sources (aligned with downstream task family)
+    gqa_cal: "direct_concise"
+    textvqa: "cot_short"
+    chartqa: "cot_full"
+    aokvqa: "cot_short"
+    scienceqa: "cot_short"
+
+# Decoding rules (Rule 3: Reproducibility)
+decoding:
+  k1:
+    do_sample: false
+    temperature: 0.0
+  k_gt1:
+    do_sample: true
+    temperature: 0.7
+    top_p: 0.9
+
+# Evaluation Benchmarks (READ-ONLY — strictly forbidden for training/tuning, Rule 1)
+benchmarks:
+  vstar_bench:
+    hf_id: "craigwu/vstar_bench"
+    config: null
+    split: "test"
+    max_samples: 191
+    task_group: "fine_grained"
+    streaming: false
+  hrbench_4k:
+    hf_id: "DreamMr/HR-Bench"
+    config: "hrbench_4k"
+    split: "test"
+    max_samples: 200
+    task_group: "fine_grained"
+    streaming: true
+  pope:
+    hf_id: "lmms-lab-encoder/POPE"
+    config: "default"
+    split: "test"
+    max_samples: 500
+    task_group: "general"
+    streaming: true
+  gqa:
+    hf_id: "theblackcat102/gqa-testdev-balanced"
+    fallback_hf_id: "lmms-lab-encoder/GQA"
+    config: null
+    split: "test"
+    max_samples: 500
+    task_group: "general"
+    streaming: true
+  mathvista:
+    hf_id: "AI4Math/MathVista"
+    config: null
+    split: "testmini"
+    max_samples: 500
+    task_group: "reasoning"
+    streaming: true
+
+# Calibration Set (raw 2,000 samples = 400/source before CLIP de-duplication)
+calibration:
+  total_raw_target: 2000
+  sources:
+    gqa_cal:
+      hf_id: "lmms-lab-encoder/GQA"
+      config: "val_balanced_instructions"
+      images_config: "val_balanced_images"
+      split: "val"
+      max_samples: 400
+      streaming: true
+    textvqa:
+      hf_id: "lmms-lab-encoder/textvqa"
+      config: null
+      split: "train"
+      max_samples: 400
+      streaming: true
+    chartqa:
+      hf_id: "HuggingFaceM4/ChartQA"
+      config: null
+      split: "train"
+      max_samples: 400
+      streaming: true
+    aokvqa:
+      hf_id: "HuggingFaceM4/A-OKVQA"
+      config: null
+      split: "train"
+      max_samples: 400
+      streaming: true
+    scienceqa:
+      hf_id: "derek-thomas/ScienceQA"
+      config: null
+      split: "train"
+      max_samples: 400
+      streaming: true
+      require_image: true
+
+# CLIP De-duplication (Rule 1: Zero Data Leakage)
+dedup:
+  clip_model: "openai/clip-vit-base-patch32"
+  cosine_threshold: 0.95
+  batch_size: 64

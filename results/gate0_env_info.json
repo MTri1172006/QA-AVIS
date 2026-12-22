@@ -1,0 +1,74 @@
+{
+  "gate": "gate0_env_check",
+  "seed": 42,
+  "backbone": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "selected_dtype": "float16",
+  "selected_attn_implementation": "sdpa",
+  "hardware": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "cuda_available": true,
+    "gpu_count": 2,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "Tesla T4",
+        "major": 7,
+        "minor": 5,
+        "total_vram_gb": 14.562,
+        "multi_processor_count": 40
+      },
+      {
+        "index": 1,
+        "name": "Tesla T4",
+        "major": 7,
+        "minor": 5,
+        "total_vram_gb": 14.562,
+        "multi_processor_count": 40
+      }
+    ],
+    "torch_version": "2.11.0+cu130",
+    "transformers_version": "5.20.2",
+    "flash_attn_installed": false,
+    "cuda_version": "13.0"
+  },
+  "model_check": {
+    "status": "PASS",
+    "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "load_time_sec": 5.896,
+    "idle_vram_gb": {
+      "cuda:0": {
+        "allocated_gb": 3.9786,
+        "reserved_gb": 4.0098,
+        "max_allocated_gb": 3.9786
+      },
+      "cuda:1": {
+        "allocated_gb": 3.0149,
+        "reserved_gb": 3.0566,
+        "max_allocated_gb": 3.0149
+      }
+    },
+    "peak_vram_gb": {
+      "cuda:0": {
+        "allocated_gb": 3.9875,
+        "reserved_gb": 4.0312,
+        "max_allocated_gb": 4.2792
+      },
+      "cuda:1": {
+        "allocated_gb": 3.0238,
+        "reserved_gb": 3.0566,
+        "max_allocated_gb": 3.0493
+      }
+    },
+    "forward_checks": 5,
+    "forward_latencies_sec": [
+      1.1395,
+      0.2984,
+      0.2651,
+      0.2557,
+      0.2528
+    ],
+    "avg_forward_latency_sec": 0.4423,
+    "non_finite_logits": false
+  }
+}

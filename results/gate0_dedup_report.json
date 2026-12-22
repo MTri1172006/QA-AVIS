@@ -1,0 +1,145 @@
+{
+  "gate": "gate0_dedup_clip",
+  "clip_model": "openai/clip-vit-base-patch32",
+  "cosine_threshold": 0.95,
+  "device": "cuda",
+  "max_samples_override": null,
+  "test_samples": 1891,
+  "unique_test_images": 1891,
+  "calibration_raw_samples": 2000,
+  "unique_calibration_images": 2000,
+  "removed_samples": 17,
+  "kept_samples": 1983,
+  "removed_by_source": {
+    "gqa_cal": 2,
+    "aokvqa": 1,
+    "scienceqa": 14
+  },
+  "kept_by_source": {
+    "gqa_cal": 398,
+    "textvqa": 400,
+    "chartqa": 400,
+    "aokvqa": 399,
+    "scienceqa": 386
+  },
+  "max_similarity_before_dedup": 0.997511,
+  "max_similarity_after_dedup": 0.942597,
+  "elapsed_sec": 161.4,
+  "peak_vram_gb": {
+    "cuda:0": {
+      "allocated_gb": 0.5725,
+      "reserved_gb": 0.6348,
+      "max_allocated_gb": 0.7563
+    },
+    "cuda:1": {
+      "allocated_gb": 0.0,
+      "reserved_gb": 0.0,
+      "max_allocated_gb": 0.0
+    }
+  },
+  "removed_examples": [
+    {
+      "id": "03483797",
+      "dataset": "gqa_cal",
+      "max_sim": 0.997511,
+      "closest_test_dataset": "pope"
+    },
+    {
+      "id": "15138667",
+      "dataset": "gqa_cal",
+      "max_sim": 0.951637,
+      "closest_test_dataset": "pope"
+    },
+    {
+      "id": "3QduxAjbFtHtBnw37WX6qB",
+      "dataset": "aokvqa",
+      "max_sim": 0.950503,
+      "closest_test_dataset": "pope"
+    },
+    {
+      "id": "scienceqa_0",
+      "dataset": "scienceqa",
+      "max_sim": 0.978259,
+      "closest_test_dataset": "mathvista"
+    },
+    {
+      "id": "scienceqa_5",
+      "dataset": "scienceqa",
+      "max_sim": 0.977277,
+      "closest_test_dataset": "mathvista"
+    },
+    {
+      "id": "scienceqa_14",
+      "dataset": "scienceqa",
+      "max_sim": 0.977478,
+      "closest_test_dataset": "mathvista"
+    },
+    {
+      "id": "scienceqa_41",
+      "dataset": "scienceqa",
+      "max_sim": 0.992775,
+      "closest_test_dataset": "mathvista"
+    },
+    {
+      "id": "scienceqa_72",
+      "dataset": "scienceqa",
+      "max_sim": 0.972025,
+      "closest_test_dataset": "mathvista"
+    },
+    {
+      "id": "scienceqa_144",
+      "dataset": "scienceqa",
+      "max_sim": 0.990057,
+      "closest_test_dataset": "mathvista"
+    },
+    {
+      "id": "scienceqa_147",
+      "dataset": "scienceqa",
+      "max_sim": 0.960843,
+      "closest_test_dataset": "mathvista"
+    },
+    {
+      "id": "scienceqa_172",
+      "dataset": "scienceqa",
+      "max_sim": 0.982846,
+      "closest_test_dataset": "mathvista"
+    },
+    {
+      "id": "scienceqa_212",
+      "dataset": "scienceqa",
+      "max_sim": 0.981023,
+      "closest_test_dataset": "mathvista"
+    },
+    {
+      "id": "scienceqa_237",
+      "dataset": "scienceqa",
+      "max_sim": 0.968823,
+      "closest_test_dataset": "mathvista"
+    },
+    {
+      "id": "scienceqa_266",
+      "dataset": "scienceqa",
+      "max_sim": 0.965917,
+      "closest_test_dataset": "mathvista"
+    },
+    {
+      "id": "scienceqa_311",
+      "dataset": "scienceqa",
+      "max_sim": 0.956368,
+      "closest_test_dataset": "mathvista"
+    },
+    {
+      "id": "scienceqa_358",
+      "dataset": "scienceqa",
+      "max_sim": 0.971189,
+      "closest_test_dataset": "mathvista"
+    },
+    {
+      "id": "scienceqa_363",
+      "dataset": "scienceqa",
+      "max_sim": 0.978979,
+      "closest_test_dataset": "mathvista"
+    }
+  ],
+  "clean_manifest_jsonl": "/tmp/qa_avis_data/manifests/calibration_clean.jsonl"
+}

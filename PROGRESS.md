@@ -10,7 +10,7 @@
 
 | Gate | Tên Giai đoạn | Trạng thái | Ngày hoàn thành | Xác nhận của người dùng |
 | :--- | :--- | :---: | :---: | :---: |
-| **Gate 0** | Môi trường & Data | `IN_PROGRESS` | — | ☑ (kế hoạch đã chốt) |
+| **Gate 0** | Môi trường & Data | `DONE` | 2026-12-22 | ☐ (chờ xác nhận) |
 | **Gate 1** | Vanilla Baseline | `PENDING` | — | ☐ |
 | **Gate 2** | Từng module độc lập | `PENDING` | — | ☐ |
 | **Gate 3** | Tích hợp QA-AVIS & Dry-run | `PENDING` | — | ☐ |
@@ -25,19 +25,19 @@
 ### Checklist công việc
 - [x] Thiết lập file cấu hình môi trường & phụ thuộc (`requirements.txt`, `configs/gate0_config.yaml`, `src/prompts.py` — CoT Option A), cố định `seed = 42`.
 - [x] Tạo script kiểm tra môi trường, tải & chuẩn hóa dữ liệu, và CLIP de-duplication (`clip-vit-base-patch32`, ngưỡng `> 0.95`) hỗ trợ `--max_samples 5`.
-- [x] Tạo notebook Kaggle `QA-AVIS-Gate0` (Accelerator: **GPU T4 x2**, Internet: **ON**) chờ pull code từ Git và chạy.
-- [ ] Xác nhận thông số phần cứng (GPU model, VRAM, CUDA, PyTorch, `transformers`, FlashAttention-2 / SDPA).
-- [ ] Cấu hình đường dẫn lưu checkpoint/kết quả (hỗ trợ Google Drive / Kaggle Output để phục vụ Auto-Resume).
-- [ ] Kiểm tra tải và khởi chạy thành công backbone chính `Qwen2.5-VL-3B-Instruct` (BF16/FP16 ~7GB VRAM) và ghi chú phương án dự phòng/mở rộng `Qwen2.5-VL-7B-Instruct` (4-bit AWQ/NF4 ~6.5GB VRAM hoặc FP16 trên 2x T4).
-- [ ] Tải & chuẩn hóa format cho các tập **Benchmarks đánh giá** (chỉ đọc, cấm dùng để train/tune):
-  - [ ] `V*Bench` (191 mẫu — Fine-grained)
-  - [ ] `HRBench-4K` (subset 200–400 mẫu — Fine-grained)
-  - [ ] `POPE` (500 mẫu — General / Large Object)
-  - [ ] `GQA` (500 mẫu — General / Large Object)
-  - [ ] `MathVista` (testmini, 500–1,000 mẫu — Reasoning)
-- [ ] Xây dựng tập **Calibration Set** (1,500–2,000 mẫu từ train/val của `GQA`, `TextVQA`, `ChartQA`, `A-OKVQA`, `ScienceQA`).
-- [ ] Chạy script **De-duplication** bằng CLIP cosine similarity (ngưỡng `> 0.95`) giữa Calibration Set và toàn bộ tập Test (Luật 1: Zero Data Leakage) và loại bỏ mẫu trùng lặp nếu có.
-- [ ] Chạy dry-run kiểm tra tải dữ liệu (`--max_samples 5`) cho tất cả datasets.
+- [x] Tạo notebook Kaggle `QA-AVIS-Gate0` (Accelerator: **GPU T4 x2**, Internet: **ON**) pull code từ GitHub và chạy.
+- [x] Xác nhận thông số phần cứng (2x Tesla T4 `sm_75`, 14.562 GB/GPU, CUDA 13.0, PyTorch `2.11.0+cu130`, `transformers 5.20.2`, `float16 + sdpa`).
+- [x] Cấu hình đường dẫn tạm (`/tmp/hf_cache`, `/tmp/qa_avis_data`) và output (`/kaggle/working/results/`).
+- [x] Kiểm tra tải và khởi chạy thành công backbone chính `Qwen/Qwen2.5-VL-3B-Instruct` (idle VRAM: `3.98 GB` trên `cuda:0`, `3.01 GB` trên `cuda:1`; `device_map="auto"`).
+- [x] Tải & chuẩn hóa format cho các tập **Benchmarks đánh giá** (chỉ đọc, cấm dùng để train/tune):
+  - [x] `V*Bench` (**191** mẫu — Fine-grained, PNG lossless)
+  - [x] `HRBench-4K` (**200** mẫu — Fine-grained, PNG lossless)
+  - [x] `POPE` (**500** mẫu — General / Large Object)
+  - [x] `GQA` (**500** mẫu — General / Large Object)
+  - [x] `MathVista` (`testmini`, **500** mẫu — Reasoning)
+- [x] Xây dựng tập **Calibration Set** (**2,000** mẫu thô = 400 × 5 nguồn: `GQA val`, `TextVQA`, `ChartQA`, `A-OKVQA`, `ScienceQA`).
+- [x] Chạy script **De-duplication** bằng CLIP (`openai/clip-vit-base-patch32`, ngưỡng `> 0.95`) → loại **17/2,000** mẫu trùng/gần trùng (`gqa_cal: 2`, `aokvqa: 1`, `scienceqa: 14`), còn **1,983** mẫu sạch (`max_sim_before = 0.997511`, `max_sim_after = 0.942597`).
+- [x] Chạy dry-run (`--max_samples 5`) pass 100% cho cả 3 script trước khi chạy full.
 
 ### Tiêu chí nghiệm thu
 - **File output bắt buộc**:
@@ -52,9 +52,10 @@
 ### Kết quả thực tế (điền sau khi chạy)
 | Hạng mục | VRAM (GB) | Latency (s/sample) | Accuracy / Ghi chú |
 | :--- | :---: | :---: | :--- |
-| Load `Qwen2.5-VL-3B-Instruct` (idle) | — | — | Backend (FA-2/SDPA): — |
-| Forward pass thử 1 mẫu (`--max_samples 5`) | — | — | — |
-| De-duplication CLIP (`> 0.95`) | — | — | Số mẫu loại: — / Max sim: — |
+| Load `Qwen2.5-VL-3B-Instruct` (idle) | `cuda:0: 3.9786` / `cuda:1: 3.0149` (tổng `6.9935`) | `5.896s` (từ cache) / `46.72s` (tải lần đầu) | Backend: `float16 + sdpa` (`flash_attn=false`) |
+| Forward pass thử 5 mẫu (`--max_samples 5`) | `cuda:0: 4.2792` / `cuda:1: 3.0493` (peak) | `0.4423s` avg (`1.1395, 0.2984, 0.2651, 0.2557, 0.2528`) | `PASS`, `non_finite_logits: false` |
+| Data prep (full, `seed=42`) | — | ~18.5 phút (`vstar_bench` 5m09s, `hrbench_4k` 13m06s PNG) | Test: `1,891` mẫu / Calibration thô: `2,000` mẫu |
+| De-duplication CLIP (`> 0.95`, `clip-vit-base-patch32`) | `cuda:0: 0.7563` (peak) | `161.40s` | Loại: **`17 / 2,000`** (`gqa_cal: 2`, `aokvqa: 1`, `scienceqa: 14`) / Còn: **`1,983`** / Max sim: `0.997511` → **`0.942597`** |
 
 ---
 

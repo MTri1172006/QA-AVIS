@@ -1,0 +1,130 @@
+{
+  "gate": "gate0_prepare_data",
+  "seed": 42,
+  "data_dir": "/tmp/qa_avis_data",
+  "max_samples_override": null,
+  "prompt_strategy": "option_a",
+  "benchmarks": {
+    "vstar_bench": {
+      "hf_id": "craigwu/vstar_bench",
+      "config": null,
+      "split": "test",
+      "task_group": "fine_grained",
+      "count": 191,
+      "target": 191,
+      "prompt_mode": "cot_short",
+      "max_new_tokens": 256,
+      "manifest_jsonl": "/tmp/qa_avis_data/manifests/test_vstar_bench.jsonl",
+      "sha256": "b37359b0595629ee48133edf39f00c3f985e428b8985320da4b3fd6394b70664"
+    },
+    "hrbench_4k": {
+      "hf_id": "DreamMr/HR-Bench",
+      "config": "hrbench_version_split",
+      "split": "hrbench_4k",
+      "task_group": "fine_grained",
+      "count": 200,
+      "target": 200,
+      "prompt_mode": "cot_short",
+      "max_new_tokens": 256,
+      "manifest_jsonl": "/tmp/qa_avis_data/manifests/test_hrbench_4k.jsonl",
+      "sha256": "9483de3c8924306c428964a506fefa19f15e09f07a9038923b23ea805384e1df"
+    },
+    "pope": {
+      "hf_id": "lmms-lab-encoder/POPE",
+      "config": "default",
+      "split": "test",
+      "task_group": "general",
+      "count": 500,
+      "target": 500,
+      "prompt_mode": "direct_concise",
+      "max_new_tokens": 32,
+      "manifest_jsonl": "/tmp/qa_avis_data/manifests/test_pope.jsonl",
+      "sha256": "b1d62d28f56993ac37f6d366f2ade7804ee87263fc8999a1ecd134549904f283"
+    },
+    "gqa": {
+      "hf_id": "theblackcat102/gqa-testdev-balanced",
+      "config": null,
+      "split": "test",
+      "task_group": "general",
+      "count": 500,
+      "target": 500,
+      "prompt_mode": "direct_concise",
+      "max_new_tokens": 32,
+      "manifest_jsonl": "/tmp/qa_avis_data/manifests/test_gqa.jsonl",
+      "sha256": "cc7cbf3236c0188fa0d7a6ae382b88aaae420c9d46ba3231c090adf09cfb20b8"
+    },
+    "mathvista": {
+      "hf_id": "AI4Math/MathVista",
+      "config": null,
+      "split": "testmini",
+      "task_group": "reasoning",
+      "count": 500,
+      "target": 500,
+      "prompt_mode": "cot_full",
+      "max_new_tokens": 512,
+      "manifest_jsonl": "/tmp/qa_avis_data/manifests/test_mathvista.jsonl",
+      "sha256": "04f0886cf458842f6981b148529972436ae3a297dd9b669bdd74d096fce76ffe"
+    }
+  },
+  "calibration": {
+    "gqa_cal": {
+      "hf_id": "lmms-lab-encoder/GQA",
+      "config": "val_balanced_instructions",
+      "split": "val",
+      "count": 400,
+      "target": 400,
+      "prompt_mode": "direct_concise",
+      "max_new_tokens": 32,
+      "manifest_jsonl": "/tmp/qa_avis_data/manifests/cal_gqa_cal.jsonl",
+      "sha256": "85e6c20b087b472c2ca7c2c93c68288e04ad600393e8dcf508bfd0a733a62c22"
+    },
+    "textvqa": {
+      "hf_id": "lmms-lab-encoder/textvqa",
+      "config": null,
+      "split": "train",
+      "count": 400,
+      "target": 400,
+      "prompt_mode": "cot_short",
+      "max_new_tokens": 256,
+      "manifest_jsonl": "/tmp/qa_avis_data/manifests/cal_textvqa.jsonl",
+      "sha256": "1afa8e024ec3c414217ed48d070b02b76f2ea85a6ff120b573ae2ece0266b520"
+    },
+    "chartqa": {
+      "hf_id": "HuggingFaceM4/ChartQA",
+      "config": null,
+      "split": "train",
+      "count": 400,
+      "target": 400,
+      "prompt_mode": "cot_full",
+      "max_new_tokens": 512,
+      "manifest_jsonl": "/tmp/qa_avis_data/manifests/cal_chartqa.jsonl",
+      "sha256": "3838a82e40846759cf0e7e8115ae371cf1269f169c76ebebe9dd4f2fd7e4c481"
+    },
+    "aokvqa": {
+      "hf_id": "HuggingFaceM4/A-OKVQA",
+      "config": null,
+      "split": "train",
+      "count": 400,
+      "target": 400,
+      "prompt_mode": "cot_short",
+      "max_new_tokens": 256,
+      "manifest_jsonl": "/tmp/qa_avis_data/manifests/cal_aokvqa.jsonl",
+      "sha256": "f47d931106e2a4ee9e4b095ae961da7b1be4550ec71dd02e4009a264ffa24680"
+    },
+    "scienceqa": {
+      "hf_id": "derek-thomas/ScienceQA",
+      "config": null,
+      "split": "train",
+      "count": 400,
+      "target": 400,
+      "prompt_mode": "cot_short",
+      "max_new_tokens": 256,
+      "manifest_jsonl": "/tmp/qa_avis_data/manifests/cal_scienceqa.jsonl",
+      "sha256": "22be108dec8131615e5e1f5477c01135d424a648d24ae244f63fc8039acdc645"
+    }
+  },
+  "totals": {
+    "test_samples": 1891,
+    "calibration_raw_samples": 2000
+  }
+}

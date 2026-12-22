@@ -140,8 +140,16 @@ def main() -> None:
     print(f"\n[Gate 0] Dataset manifest saved to {out_manifest}")
     print(
         f"[Gate 0] Totals — Test: {manifest['totals']['test_samples']} | "
-        f"Calibration (raw): {manifest['totals']['calibration_raw_samples']}"
+        f"Calibration (raw): {manifest['totals']['calibration_raw_samples']}",
+        flush=True,
     )
+    # HF datasets streaming + pyarrow/http background threads can hang on Python exit.
+    # All files and JSON manifests are already flushed and closed above.
+    import os
+
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)
 
 
 if __name__ == "__main__":

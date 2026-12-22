@@ -62,8 +62,8 @@ benchmarks:
     streaming: false
   hrbench_4k:
     hf_id: "DreamMr/HR-Bench"
-    config: "hrbench_4k"
-    split: "test"
+    config: "hrbench_version_split"
+    split: "hrbench_4k"
     max_samples: 200
     task_group: "fine_grained"
     streaming: true

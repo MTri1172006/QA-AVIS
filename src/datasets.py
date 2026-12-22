@@ -48,12 +48,13 @@ def _decode_image(
     if isinstance(raw_img, (bytes, bytearray)):
         return Image.open(io.BytesIO(raw_img)).convert("RGB")
     if isinstance(raw_img, str):
-        p = Path(raw_img)
-        if p.exists():
-            return Image.open(p).convert("RGB")
-        # Try HF repo-relative path first when hf_id is provided and string looks like a filename
-        if hf_id and ("/" in raw_img or raw_img.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))):
-            if len(raw_img) < 512:
+        # Only treat short strings as local paths or HF repo-relative filenames;
+        # base64-encoded images (e.g., HR-Bench) exceed OS path limits and raise ENAMETOOLONG.
+        if len(raw_img) < 512 and "\n" not in raw_img and not raw_img.startswith("data:image"):
+            p = Path(raw_img)
+            if p.exists():
+                return Image.open(p).convert("RGB")
+            if hf_id and ("/" in raw_img or raw_img.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))):
                 from huggingface_hub import hf_hub_download
 
                 local_path = hf_hub_download(
@@ -63,7 +64,7 @@ def _decode_image(
                     cache_dir=cache_dir,
                 )
                 return Image.open(local_path).convert("RGB")
-        # Otherwise attempt base64 decode (common in HR-Bench parquet exports)
+        # Otherwise decode base64 string (common in HR-Bench parquet exports)
         b64 = raw_img.split(",", 1)[1] if raw_img.startswith("data:image") else raw_img
         img_bytes = base64.b64decode(b64)
         return Image.open(io.BytesIO(img_bytes)).convert("RGB")
